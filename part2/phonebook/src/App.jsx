@@ -89,15 +89,23 @@ const App = () => {
       .create({name: newName, phone: newPhone})
       .then((data) => {
           setPersons([...persons, data])
+          setSuccessMessage(`Added ${newName}`);
+          setTimeout(() => {
+            setSuccessMessage('')
+          }, 2000)
+          setNewName("");
+          setNewPhone("");
         }
       )
+      .catch(error => {
+        console.log(error.response.data.error)
+        setErrorMessage(error.response.data.error);
+        setTimeout(() => {
+          setErrorMessage('')
+        }, 5000)
+      })
     }
-    setSuccessMessage(`Added ${newName}`);
-    setTimeout(() => {
-      setSuccessMessage('')
-    }, 2000)
-    setNewName("");
-    setNewPhone("");
+    
   }
 
   const handleDelete = (e) => {
@@ -113,6 +121,7 @@ const App = () => {
   return (
     <div>
       {successMessage && <Notification message={successMessage} error={false} />}
+      {errorMessage && <Notification message={errorMessage} error={true} />}
       <h2>Phonebook</h2>
       <Filter searchValue={search} handleSearch={setSearch} />
       <p>add new:</p>

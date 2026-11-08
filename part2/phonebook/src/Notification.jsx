@@ -7,8 +7,8 @@ const Notification = ({ message, error }) => {
 
   const errorStyle = {
     color: "red",
-    border: "1px solid green",
-    backgroundColor: "red"
+    border: "1px solid red",
+    // backgroundColor: "red"
   }
   
   if (message === null) {
